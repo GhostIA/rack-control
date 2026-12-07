@@ -257,7 +257,7 @@ func TestExampleConfigIsValid(t *testing.T) {
 	for _, p := range c.Ordered() {
 		got = append(got, p.Name)
 	}
-	want := "intel-a163f8,intel-91c45d,intel-d1babf,intel-177e78,intel-1ecbc8"
+	want := "intel-a163f8,intel-e50e6c,intel-91c45d,intel-d1babf,intel-177e78,intel-1ecbc8"
 	if strings.Join(got, ",") != want {
 		t.Fatalf("order %v", got)
 	}

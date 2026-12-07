@@ -47,6 +47,10 @@ user intel-a163f8
 topic read rack/pc/intel-a163f8/cmd
 topic write rack/pc/intel-a163f8/status
 
+user intel-e50e6c
+topic read rack/pc/intel-e50e6c/cmd
+topic write rack/pc/intel-e50e6c/status
+
 # intel-1ecbc8 is also the Ceph maintenance node (noout/norebalance).
 user intel-1ecbc8
 topic read rack/pc/intel-1ecbc8/cmd

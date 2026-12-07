@@ -29,7 +29,8 @@ op run --environment=cxdbzvay5orxm3fmqu4cydzn3y -- ./bin/rackpki bundle --all
   bundle file are 0600. rackpki won't overwrite a file unless you pass `--force`.
 - `passwd` reads `MQTT_ORCHESTRATOR_PASSWORD`, `MQTT_SBC4_PASSWORD`,
   `MQTT_INTEL_91C45D_PASSWORD`, `MQTT_INTEL_D1BABF_PASSWORD`,
-  `MQTT_INTEL_177E78_PASSWORD`, `MQTT_INTEL_A163F8_PASSWORD` and
+  `MQTT_INTEL_177E78_PASSWORD`, `MQTT_INTEL_A163F8_PASSWORD`,
+  `MQTT_INTEL_E50E6C_PASSWORD` and
   `MQTT_INTEL_1ECBC8_PASSWORD` from the 1Password environment `rack-mqtt`, which
   `op run` injects. It writes Mosquitto 2.x `$7$` lines (PBKDF2-HMAC-SHA512,
   101 iterations, 12-byte salt). It fails if any variable is missing or empty,

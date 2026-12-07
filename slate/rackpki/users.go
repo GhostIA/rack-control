@@ -14,6 +14,7 @@ var Users = []string{
 	"intel-d1babf",
 	"intel-177e78",
 	"intel-a163f8",
+	"intel-e50e6c",
 	"intel-1ecbc8",
 }
 

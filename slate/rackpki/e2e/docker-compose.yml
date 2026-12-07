@@ -40,6 +40,7 @@ services:
       MQTT_INTEL_D1BABF_PASSWORD:
       MQTT_INTEL_177E78_PASSWORD:
       MQTT_INTEL_A163F8_PASSWORD:
+      MQTT_INTEL_E50E6C_PASSWORD:
       MQTT_INTEL_1ECBC8_PASSWORD:
     volumes:
       - ${E2E_PROBE_DIR:?set by e2e_test.go}:/probe:ro

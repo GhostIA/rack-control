@@ -29,7 +29,7 @@ const (
 	project    = "rackpki-e2e"
 )
 
-var users = []string{"orchestrator", "sbc4", "intel-91c45d", "intel-d1babf", "intel-177e78", "intel-a163f8", "intel-1ecbc8"}
+var users = []string{"orchestrator", "sbc4", "intel-91c45d", "intel-d1babf", "intel-177e78", "intel-a163f8", "intel-e50e6c", "intel-1ecbc8"}
 
 func envVar(u string) string {
 	return "MQTT_" + strings.ToUpper(strings.ReplaceAll(u, "-", "_")) + "_PASSWORD"

@@ -1,7 +1,8 @@
 # rackctl configuration. Install as /etc/rack/rack.toml (root:root 0600).
 #
 # Relay mapping VERIFIED on 2026-11-21 (map-verify for 0-3, then a one-at-a-time
-# power-up confirmed 4 and 6). Relays 3, 5, 7 power nothing. If you rewire, run
+# power-up confirmed 4 and 6). Relay 5 (intel-e50e6c) tested by the operator,
+# confirmed 2026-12-07. Relays 3 and 7 power nothing. If you rewire, run
 # `rackctl map-verify` again (whole rack off, all relays open) before trusting it.
 
 [broker]
@@ -19,7 +20,7 @@ cut_delay = "30s"             # after ping loss, before the relay opens (disks f
 pve_quorum = 3                # partial shutdowns must leave at least this many PVE nodes up
 # Shutdown order (rack-up uses the reverse). Must list every [[pc]] exactly once.
 # intel-1ecbc8 runs the ceph maintenance agent, so it goes last.
-order = ["intel-a163f8", "intel-91c45d", "intel-d1babf", "intel-177e78", "intel-1ecbc8"]
+order = ["intel-a163f8", "intel-e50e6c", "intel-91c45d", "intel-d1babf", "intel-177e78", "intel-1ecbc8"]
 
 # roles: "osd" (Ceph OSD host), "mon" (Ceph monitor), "vm" (runs guests).
 # relay: 0-3 = HUB0004 port 3 ch0-3, 4-7 = port 4 ch0-3.
@@ -41,6 +42,7 @@ name = "intel-177e78"
 ip = "192.168.8.162"
 relay = 1                     # VERIFIED 2026-11-21
 roles = ["osd", "mon"]
+timeout = "300s"              # mon + 4 TB OSD: shutdown took 1m53s
 
 [[pc]]
 name = "intel-a163f8"
@@ -48,6 +50,13 @@ ip = "192.168.8.123"
 relay = 4                     # VERIFIED 2026-11-21
 roles = ["mon", "vm"]
 timeout = "300s"              # VM 200 (media-stack) needs time for a clean guest shutdown
+
+[[pc]]
+name = "intel-e50e6c"
+ip = "192.168.8.218"
+relay = 5                     # VERIFIED 2026-12-07 (operator-tested)
+roles = ["mon", "vm"]
+timeout = "300s"
 
 [[pc]]
 name = "intel-1ecbc8"
