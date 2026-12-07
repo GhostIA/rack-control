@@ -12,8 +12,10 @@ Homelab rack power control across 3 machine types: the GL.iNet Slate (broker +
 - sbc4/rack_controller/_src/ holds the running originals. Never edit it.
 - Never read, cat or print any .env file: ./.env and slate/.env are 1Password
   named pipes (intel-rack-creds, rack-mqtt). No secret values in commits or docs.
-- You write files here; deployment is manual. No SSH, and nothing (including
-  Docker e2e) may reach 192.168.8.0/24.
+- You write files here; deployment is manual. Code, scripts, tests and Docker
+  e2e never SSH or reach 192.168.8.0/24. Claude may SSH interactively for
+  troubleshooting and maintenance (e.g. reinstalling packages, restarting
+  services). That access never commands relays or PC shutdowns.
 - No live tests except the intel-d1babf procedure in docs/DEPLOY.md, and only
   when the operator approves it. Never command a relay before map-verify.
 - MQTT is TLS on 192.168.8.1:8883 only, verification always on. Payloads are
